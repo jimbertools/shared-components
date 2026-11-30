@@ -1,4 +1,15 @@
 # @jimber/shared-components
+
+## Compact tables
+
+Set `compact` to reduce header and cell padding. It also applies to linked cells and the empty message.
+
+```vue
+<Table :headers="headers" :data="rows" compact />
+```
+
+Compact tables use `px-3 py-2`. Without this option, headers keep `px-6 py-3` and cells keep `px-6 py-4`.
+
 ## Project setup
 ```
 yarn install
