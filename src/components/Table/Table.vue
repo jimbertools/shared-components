@@ -36,8 +36,9 @@
                     <tr>
                         <th
                             scope="col"
-                            class="sticky top-0 bg-gray-50 dark:bg-dark-400 px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-100 uppercase tracking-wider"
+                            class="sticky top-0 bg-gray-50 dark:bg-dark-400 text-left text-xs font-medium text-gray-500 dark:text-gray-100 uppercase tracking-wider"
                             :class="[
+                                compact ? 'px-3 py-2' : 'px-6 py-3',
                                 {
                                     hidden: header?.displayWidth && header?.displayWidth >= windowWidth,
                                     'cursor-default': !header.enableSorting,
@@ -112,6 +113,7 @@
                     >
                         <TableCell
                             v-for="header in headers"
+                            :compact="compact"
                             :data-name="`data-${header.key}`"
                             :class="[
                                 { hidden: header?.displayWidth && header?.displayWidth >= windowWidth, 'overflow-hidden': header.width },
@@ -134,7 +136,11 @@
                     </tr>
                 </tbody>
             </table>
-            <div v-if="!isLoading && dataList.length === 0" class="flex flex-1 items-center justify-center px-6 py-4 text-sm text-gray-900 dark:bg-dark-300 dark:text-gray-300">
+            <div
+                v-if="!isLoading && dataList.length === 0"
+                class="flex flex-1 items-center justify-center text-sm text-gray-900 dark:bg-dark-300 dark:text-gray-300"
+                :class="compact ? 'px-3 py-2' : 'px-6 py-4'"
+            >
                 <slot name="empty">{{ emptyMessage }}</slot>
             </div>
 
@@ -187,6 +193,7 @@
             isLoading: { type: Boolean, required: false, default: false },
             searchOptions: { type: Object as PropType<SearchOptions>, required: false },
             roundedBorder: { type: Boolean, required: false, default: true },
+            compact: { type: Boolean, required: false, default: false },
             tableRowKey: { type: String, required: false },
             tableStyle: {
                 type: Object as PropType<TableStyle>,
